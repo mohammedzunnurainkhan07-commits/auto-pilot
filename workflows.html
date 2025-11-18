@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflows - AI Automation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text { background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .workflow-step { transition: all 0.3s ease; }
+        .workflow-step:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">AI Automation Hub</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600 transition-colors">Dashboard</a>
+                    <a href="agents.html" class="text-gray-600 hover:text-blue-600 transition-colors">AI Agents</a>
+                    <a href="workflows.html" class="text-blue-600 font-medium">Workflows</a>
+                    <a href="analytics.html" class="text-gray-600 hover:text-blue-600 transition-colors">Analytics</a>
+                </div>
+                <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-green-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl font-bold gradient-text mb-6">Intelligent Workflows</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Design, automate, and optimize complex business processes with our visual workflow builder powered by AI agents.
+                </p>
+            </div>
+
+            <!-- Workflow Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white rounded-xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">28</h3>
+                    <p class="text-gray-600">Active Workflows</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check-circle text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">1,247</h3>
+                    <p class="text-gray-600">Tasks Completed</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">2.3s</h3>
+                    <p class="text-gray-600">Avg Execution</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-percentage text-orange-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">99.2%</h3>
+                    <p class="text-gray-600">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Builder -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Visual Workflow Builder</h2>
+                <p class="text-xl text-gray-600">Create powerful automation workflows with our intuitive drag-and-drop interface.</p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800">Create New Workflow</h3>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="saveWorkflow()" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-save mr-2"></i>Save Workflow
+                        </button>
+                        <button onclick="testWorkflow()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-play mr-2"></i>Test Run
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Workflow Canvas -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl p-6 min-h-96 relative">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-lg font-semibold text-gray-800">Workflow Canvas</h4>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span>Live</span>
+                                </div>
+                            </div>
+                            
+                            <div id="workflow-canvas" class="relative min-h-80 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                                <!-- Workflow steps will be added here dynamically -->
+                                <div id="workflow-steps" class="space-y-4">
+                                    <!-- Start Node -->
+                                    <div class="workflow-step bg-green-100 border-l-4 border-green-500 p-4 rounded-lg flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-play text-green-600"></i>
+                                            <div>
+                                                <div class="font-medium text-gray-800">Workflow Start</div>
+                                                <div class="text-sm text-gray-600">Triggers the automation</div>
+                                            </div>
+                                        </div>
+                                        <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Sample Steps -->
+                                    <div class="workflow-step bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-envelope text-blue-600"></i>
+                                            <div>
+                                                <div class="font-medium text-gray-800">Email Trigger</div>
+                                                <div class="text-sm text-gray-600">Monitors inbox for new emails</div>
+                                            </div>
+                                        </div>
+                                        <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="workflow-step bg-purple-100 border-l-4 border-purple-500 p-4 rounded-lg flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-brain text-purple-600"></i>
+                                            <div>
+                                                <div class="font-medium text-gray-800">AI Analysis</div>
+                                                <div class="text-sm text-gray-600">Processes content with AI</div>
+                                            </div>
+                                        </div>
+                                        <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="workflow-step bg-orange-100 border-l-4 border-orange-500 p-4 rounded-lg flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-robot text-orange-600"></i>
+                                            <div>
+                                                <div class="font-medium text-gray-800">Automated Response</div>
+                                                <div class="text-sm text-gray-600">Sends intelligent reply</div>
+                                            </div>
+                                        </div>
+                                        <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <button onclick="addWorkflowStep()" class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-gray-500 hover:border-blue-500 hover:text-blue-500 transition-colors">
+                                        <i class="fas fa-plus mr-2"></i>Add Workflow Step
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Library -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Action Library</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('trigger')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-play-circle text-green-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Triggers</div>
+                                        <div class="text-sm text-gray-600">Start workflow execution</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('process')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-cogs text-blue-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Processing</div>
+                                        <div class="text-sm text-gray-600">Transform and analyze data</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('ai')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-brain text-purple-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">AI Actions</div>
+                                        <div class="text-sm text-gray-600">Intelligent decision making</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('notification')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-bell text-orange-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Notifications</div>
+                                        <div class="text-sm text-gray-600">Send alerts and messages</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('integration')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-plug text-red-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Integrations</div>
+                                        <div class="text-sm text-gray-600">Connect with external services</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border hover:border-blue-500 cursor-pointer transition-colors" onclick="addStep('condition')">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-route text-indigo-600"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Logic & Conditions</div>
+                                        <div class="text-sm text-gray-600">Control workflow flow</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflow Configuration -->
+                <div class="mt-12 bg-white rounded-xl p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Workflow Configuration</h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Workflow Name</label>
+                            <input type="text" placeholder="My Automation Workflow" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Execution Schedule</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Real-time</option>
+                                <option>Every 5 minutes</option>
+                                <option>Every hour</option>
+                                <option>Daily</option>
+                                <option>Weekly</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Priority Level</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-built Workflows -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Pre-built Workflows</h2>
+                <p class="text-xl text-gray-600">Get started quickly with our library of proven automation templates.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Email Automation -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Email Automation</h3>
+                    <p class="text-gray-600 mb-4">Automatically process incoming emails, extract key information, and trigger appropriate responses.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Smart email categorization</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Automatic response generation</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Priority-based routing</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('email')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Data Processing -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Data Processing Pipeline</h3>
+                    <p class="text-gray-600 mb-4">Automated data ingestion, cleaning, analysis, and reporting for business intelligence.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Multi-source data ingestion</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Automated data cleaning</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Real-time analytics</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('data')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Customer Support -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Customer Support</h3>
+                    <p class="text-gray-600 mb-4">Intelligent customer support automation with AI-powered responses and escalation.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>AI-powered chat responses</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Smart ticket routing</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Escalation management</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('support')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Social Media -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-share-alt text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Social Media Management</h3>
+                    <p class="text-gray-600 mb-4">Automated content creation, scheduling, and engagement across social platforms.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Content generation</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Multi-platform posting</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Engagement monitoring</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('social')" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- E-commerce -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shopping-cart text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">E-commerce Automation</h3>
+                    <p class="text-gray-600 mb-4">Streamline order processing, inventory management, and customer communications.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Order processing</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Inventory tracking</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Customer notifications</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('ecommerce')" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- DevOps -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-cogs text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">DevOps Pipeline</h3>
+                    <p class="text-gray-600 mb-4">Automated deployment, testing, and monitoring for continuous integration and delivery.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>CI/CD automation</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Automated testing</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Performance monitoring</span>
+                        </div>
+                    </div>
+                    <button onclick="useTemplate('devops')" class="w-full bg-yellow-600 text-white py-2 rounded-lg hover:bg-yellow-700 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold">AI Automation Hub</span>
+                </div>
+                <p class="text-gray-400 mb-6">Transforming software innovation through intelligent automation</p>
+                <div class="flex items-center justify-center space-x-6 text-sm text-gray-400">
+                    <span>© 2024 AI Automation Hub</span>
+                    <span>•</span>
+                    <span>Powered by Agentic AI</span>
+                    <span>•</span>
+                    <span>Built for Innovation</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Workflow functions
+        function addWorkflowStep() {
+            const stepTypes = [
+                { name: 'Data Processing', icon: 'fas fa-database', color: 'blue', desc: 'Analyze and transform data' },
+                { name: 'API Call', icon: 'fas fa-plug', color: 'green', desc: 'Connect to external services' },
+                { name: 'AI Decision', icon: 'fas fa-brain', color: 'purple', desc: 'Make intelligent choices' },
+                { name: 'Notification', icon: 'fas fa-bell', color: 'orange', desc: 'Send alerts and messages' },
+                { name: 'Condition', icon: 'fas fa-route', color: 'red', desc: 'Control workflow flow' },
+                { name: 'Delay', icon: 'fas fa-clock', color: 'indigo', desc: 'Wait for specified time' }
+            ];
+            
+            const randomStep = stepTypes[Math.floor(Math.random() * stepTypes.length)];
+            const workflowSteps = document.getElementById('workflow-steps');
+            
+            const stepElement = document.createElement('div');
+            stepElement.className = `workflow-step bg-${randomStep.color}-100 border-l-4 border-${randomStep.color}-500 p-4 rounded-lg flex items-center justify-between`;
+            stepElement.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="${randomStep.icon} text-${randomStep.color}-600"></i>
+                    <div>
+                        <div class="font-medium text-gray-800">${randomStep.name}</div>
+                        <div class="text-sm text-gray-600">${randomStep.desc}</div>
+                    </div>
+                </div>
+                <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            workflowSteps.appendChild(stepElement);
+            updateWorkflowStatus('Modified');
+        }
+
+        function addStep(type) {
+            const stepTypes = {
+                'trigger': { name: 'New Trigger', icon: 'fas fa-play-circle', color: 'green', desc: 'Custom trigger event' },
+                'process': { name: 'Data Processor', icon: 'fas fa-cogs', color: 'blue', desc: 'Process and transform data' },
+                'ai': { name: 'AI Action', icon: 'fas fa-brain', color: 'purple', desc: 'AI-powered operation' },
+                'notification': { name: 'Notification', icon: 'fas fa-bell', color: 'orange', desc: 'Send alert or message' },
+                'integration': { name: 'API Integration', icon: 'fas fa-plug', color: 'red', desc: 'Connect to service' },
+                'condition': { name: 'Condition', icon: 'fas fa-route', color: 'indigo', desc: 'Conditional logic' }
+            };
+            
+            const step = stepTypes[type];
+            const workflowSteps = document.getElementById('workflow-steps');
+            
+            const stepElement = document.createElement('div');
+            stepElement.className = `workflow-step bg-${step.color}-100 border-l-4 border-${step.color}-500 p-4 rounded-lg flex items-center justify-between`;
+            stepElement.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="${step.icon} text-${step.color}-600"></i>
+                    <div>
+                        <div class="font-medium text-gray-800">${step.name}</div>
+                        <div class="text-sm text-gray-600">${step.desc}</div>
+                    </div>
+                </div>
+                <button onclick="removeStep(this)" class="text-red-500 hover:text-red-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            workflowSteps.appendChild(stepElement);
+            updateWorkflowStatus('Modified');
+        }
+
+        function removeStep(button) {
+            button.parentElement.remove();
+            updateWorkflowStatus('Modified');
+        }
+
+        function saveWorkflow() {
+            updateWorkflowStatus('Saved');
+            showNotification('Workflow Saved', 'Your automation workflow has been saved successfully.', 'success');
+        }
+
+        function testWorkflow() {
+            updateWorkflowStatus('Testing');
+            showNotification('Workflow Test', 'Testing your automation workflow...', 'info');
+            
+            setTimeout(() => {
+                updateWorkflowStatus('Completed');
+                showNotification('Test Complete', 'Workflow test completed successfully. All steps executed correctly.', 'success');
+            }, 3000);
+        }
+
+        function updateWorkflowStatus(status) {
+            // This function would update the workflow status in the UI
+            console.log('Workflow status:', status);
+        }
+
+        function useTemplate(type) {
+            const templates = {
+                'email': 'Email Automation',
+                'data': 'Data Processing Pipeline',
+                'support': 'Customer Support',
+                'social': 'Social Media Management',
+                'ecommerce': 'E-commerce Automation',
+                'devops': 'DevOps Pipeline'
+            };
+            
+            showNotification('Template Applied', `${templates[type]} template has been applied to your workflow builder.`, 'success');
+        }
+
+        // Notification system
+        function showNotification(title, message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-6 z-50 max-w-sm bg-white rounded-lg shadow-lg border-l-4 p-4 transform translate-x-full transition-transform duration-300`;
+            
+            const colors = {
+                'success': 'border-green-500',
+                'error': 'border-red-500',
+                'warning': 'border-yellow-500',
+                'info': 'border-blue-500'
+            };
+            
+            const icons = {
+                'success': 'fas fa-check-circle text-green-500',
+                'error': 'fas fa-exclamation-circle text-red-500',
+                'warning': 'fas fa-exclamation-triangle text-yellow-500',
+                'info': 'fas fa-info-circle text-blue-500'
+            };
+            
+            notification.className += ` ${colors[type]}`;
+            
+            notification.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <i class="${icons[type]} text-xl"></i>
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <h4 class="text-sm font-medium text-gray-900">${title}</h4>
+                        <p class="text-sm text-gray-600 mt-1">${message}</p>
+                    </div>
+                    <div class="ml-4 flex-shrink-0 flex">
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
